@@ -1,14 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Windows.Forms;
 using AlibreAddOn;
 using AlibreX;
 using AlibrePythonShell;
-using System.Windows;
-using System.Threading;
-using System.Windows.Threading;
-
 
 namespace AlibrePythonShellAddon
 {
@@ -23,7 +18,6 @@ namespace AlibrePythonShellAddon
         {
             _alibreRoot = alibreRoot;
             _parentWinHandle = parentWinHandle;
-   
             BuildMenuTree();
         }
         public int RootMenuItem => MenuIdRoot;
@@ -54,9 +48,9 @@ namespace AlibrePythonShellAddon
         {
             switch (menuId)
             {
-                case MenuIdRoot: return "Alibre Python Shell";
+                case MenuIdRoot: return "Alibre Python Shell Addon V2";
             }
-            return "Alibre Python Shell";
+            return "Alibre Python Shell Addon V2";
         }
         public bool PopupMenu(int menuId)
         {
@@ -92,7 +86,7 @@ namespace AlibrePythonShellAddon
         {
             switch (menuId)
             {
-                case MenuIdUtils: return "Alibre Python Shell";
+                case MenuIdUtils: return "Alibre Python Shell Addon V2";
             }
             return "";
         }
@@ -100,9 +94,9 @@ namespace AlibrePythonShellAddon
         {
              switch (menuId)
              {
-               case MenuIdUtils: return "logo.ico";
+               case MenuIdUtils: return "";
              }
-            return "Alibre Python Shell";
+            return "";
         }
         public bool HasPersistentDataToSave(string sessionIdentifier)
         {

@@ -17,6 +17,7 @@ using ICSharpCode.AvalonEdit.Rendering;
 using ICSharpCode.AvalonEdit.CodeCompletion;
 using System.Reflection;
 using System.ComponentModel;
+using System.Windows.Media;
 
 namespace PythonConsoleControl
 {
@@ -60,9 +61,31 @@ namespace PythonConsoleControl
             this.MinHeight = 15;
             this.MinWidth = 30;
 
+            // Apply dark theme colors
+            this.Background = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+            this.Foreground = new SolidColorBrush(Color.FromRgb(220, 220, 220));
+            this.BorderBrush = new SolidColorBrush(Color.FromRgb(0, 0, 0));
+            this.BorderThickness = new Thickness(1);
+
+            completionList.Background = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+            completionList.Foreground = new SolidColorBrush(Color.FromRgb(220, 220, 220));
+            if (completionList.ListBox != null)
+            {
+                completionList.ListBox.Background = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+                completionList.ListBox.Foreground = new SolidColorBrush(Color.FromRgb(220, 220, 220));
+            }
+
+            // Apply dark scrollbar style
+            ApplyDarkScrollBarStyle();
+
             toolTip.PlacementTarget = this;
             toolTip.Placement = PlacementMode.Right;
             toolTip.Closed += toolTip_Closed;
+            // Apply dark theme to tooltip
+            toolTip.Background = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+            toolTip.Foreground = new SolidColorBrush(Color.FromRgb(220, 220, 220));
+            toolTip.BorderBrush = new SolidColorBrush(Color.FromRgb(63, 63, 70));
+            toolTip.BorderThickness = new Thickness(1);
 
             completionList.InsertionRequested += completionList_InsertionRequested;
             completionList.SelectionChanged += completionList_SelectionChanged;
@@ -75,6 +98,26 @@ namespace PythonConsoleControl
             EventInfo eventInfo = typeof(TextView).GetEvent("ScrollOffsetChanged");
             Delegate methodDelegate = Delegate.CreateDelegate(eventInfo.EventHandlerType, (this as CompletionWindowBase), "TextViewScrollOffsetChanged");
             eventInfo.RemoveEventHandler(this.TextArea.TextView, methodDelegate);
+        }
+
+        void ApplyDarkScrollBarStyle()
+        {
+            // Create a dark scrollbar style
+            Style scrollBarStyle = new Style(typeof(System.Windows.Controls.Primitives.ScrollBar));
+
+            // Set scrollbar colors
+            scrollBarStyle.Setters.Add(new Setter(System.Windows.Controls.Primitives.ScrollBar.BackgroundProperty,
+                new SolidColorBrush(Color.FromRgb(30, 30, 30))));
+            scrollBarStyle.Setters.Add(new Setter(System.Windows.Controls.Primitives.ScrollBar.ForegroundProperty,
+                new SolidColorBrush(Color.FromRgb(90, 90, 90))));
+            scrollBarStyle.Setters.Add(new Setter(System.Windows.Controls.Primitives.ScrollBar.BorderBrushProperty,
+                new SolidColorBrush(Color.FromRgb(63, 63, 70))));
+
+            // Apply to the completion list
+            if (!this.Resources.Contains(typeof(System.Windows.Controls.Primitives.ScrollBar)))
+            {
+                this.Resources.Add(typeof(System.Windows.Controls.Primitives.ScrollBar), scrollBarStyle);
+            }
         }
 
         #region ToolTip handling

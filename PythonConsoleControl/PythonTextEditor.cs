@@ -17,6 +17,8 @@ using System.Diagnostics;
 
 namespace PythonConsoleControl
 {
+    public delegate void CompletionDataHandler(ICompletionData[] completions);
+
     /// <summary>
     /// Interface console to AvalonEdit and handle autocompletion.
     /// </summary>
@@ -34,6 +36,9 @@ namespace PythonConsoleControl
         AutoResetEvent descriptionRequestedEvent = new AutoResetEvent(false);
         Thread completionThread;
         PythonConsoleCompletionDataProvider completionProvider = null;
+
+        public event CompletionDataHandler CompletionDataAvailable;
+        public bool UseExternalCompletionList { get; set; } = false;
 
         public PythonTextEditor(TextEditor textEditor)
         {
@@ -66,7 +71,6 @@ namespace PythonConsoleControl
 
         public void Write(string text, bool allowSynchronous)
         {
-            //text = text.Replace("\r\r\n", "\r\n");
             text = text.Replace("\r\r\n", "\r");
             text = text.Replace("\r\n", "\r");
             if (allowSynchronous)
@@ -97,7 +101,6 @@ namespace PythonConsoleControl
                 {
                     toWrite = writeBuffer.ToString();
                     writeBuffer.Remove(0, writeBuffer.Length);
-                    //writeBuffer.Clear();
                 }
                 MoveToEnd();
                 PerformTextInput(toWrite);
@@ -134,11 +137,6 @@ namespace PythonConsoleControl
             {
                 string newLine = TextUtilities.GetNewLineFromDocument(textArea.Document, textArea.Caret.Line);
                 this.textEditor.AppendText(newLine);
-                //using (textArea.Document.RunUpdate())
-                //{
-                   
-                //    textArea.Selection.ReplaceSelectionWithText(textArea, newLine);
-                //}
             }
             else
                 this.textEditor.AppendText(text);
@@ -186,7 +184,6 @@ namespace PythonConsoleControl
         /// </summary>
         public void Replace(int index, int length, string text)
         {
-            //int currentLine = textArea.Caret.Line - 1;
             int currentLine = textArea.Document.LineCount - 1;
             int startOffset = textArea.Document.Lines[currentLine].Offset;
             textArea.Document.Replace(startOffset + index, length, text); 
@@ -317,21 +314,36 @@ namespace PythonConsoleControl
 
             ICompletionData[] completions = completionProvider.GenerateCompletionData(itemForCompletion);
 
-            if (completions != null && completions.Length > 0) textArea.Dispatcher.BeginInvoke(new Action(delegate()
+            if (completions != null && completions.Length > 0)
             {
-                completionWindow = new PythonConsoleCompletionWindow(textArea, this);
-                IList<ICompletionData> data = completionWindow.CompletionList.CompletionData;
-                foreach (ICompletionData completion in completions)
+                // If using external completion list, raise event instead of showing popup
+                if (UseExternalCompletionList && CompletionDataAvailable != null)
                 {
-                    data.Add(completion);
+                    textArea.Dispatcher.BeginInvoke(new Action(delegate()
+                    {
+                        CompletionDataAvailable(completions);
+                    }));
                 }
-                completionWindow.Show();
-                completionWindow.Closed += delegate
+                else
                 {
-                    completionWindow = null;
-                };
-            }));
-            
+                    // Original popup window behavior
+                    textArea.Dispatcher.BeginInvoke(new Action(delegate()
+                    {
+                        completionWindow = new PythonConsoleCompletionWindow(textArea, this);
+                        IList<ICompletionData> data = completionWindow.CompletionList.CompletionData;
+                        foreach (ICompletionData completion in completions)
+                        {
+                            data.Add(completion);
+                        }
+                        completionWindow.Show();
+                        completionWindow.Closed += delegate
+                        {
+                            completionWindow = null;
+                        };
+                    }));
+                }
+            }
+
         }
 
         internal void BackgroundUpdateCompletionDescription()
@@ -345,9 +357,6 @@ namespace PythonConsoleControl
             // if autocompletion still in progress, terminate
             StopCompletion();
         }
-
     }
 }
 
-    
-   

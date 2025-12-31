@@ -303,13 +303,7 @@ namespace PythonConsoleControl
             if (target != textEditor.textArea) return;
             if (textEditor.SelectionLength == 0 && executing)
             {
-                // Send the 'Ctrl-C' abort 
-                //if (!IsInReadOnlyRegion)
-                //{
-                    MoveToHomePosition();
-                    //textEditor.Column = GetLastTextEditorLine().Length + 1;
-                    //textEditor.Write(Environment.NewLine);
-                //}
+                MoveToHomePosition();
                 dispatcherThread.Abort(new Microsoft.Scripting.KeyboardInterruptException(""));
                 args.Handled = true;
             }
@@ -497,7 +491,28 @@ namespace PythonConsoleControl
                     if (!CanDelete) e.Handled = true;
                     return;
                 case Key.Tab:
-                    if (IsInReadOnlyRegion) e.Handled = true;
+                    if (IsInReadOnlyRegion)
+                    {
+                        e.Handled = true;
+                    }
+                    else if (!textEditor.UseExternalCompletionList)
+                    {
+                        // Only handle TAB here if NOT using external completion list
+                        // If completion window is open, accept the current selection
+                        if (textEditor.CompletionWindow != null)
+                        {
+                            textEditor.CompletionWindow.CompletionList.RequestInsertion(e);
+                            e.Handled = true;
+                        }
+                        else if (allowFullAutocompletion)
+                        {
+                            // If no completion window open, trigger completion
+                            textEditor.ShowCompletionWindow();
+                            e.Handled = true;
+                        }
+                    }
+                    // When using external completion list, don't handle TAB here
+                    // Let it propagate to the external handler
                     return;
                 case Key.Back:
                     if (!CanBackspace) e.Handled = true;

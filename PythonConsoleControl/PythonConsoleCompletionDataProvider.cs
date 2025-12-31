@@ -51,10 +51,6 @@ namespace PythonConsoleControl
                 try
                 {
                     AutocompletionInProgress = true;
-                    // Another possibility:
-                    //commandLine.ScriptScope.Engine.Runtime.IO.SetOutput(new System.IO.MemoryStream(), Encoding.UTF8);
-                    //object value = commandLine.ScriptScope.Engine.CreateScriptSourceFromString(name, SourceCodeKind.Expression).Execute(commandLine.ScriptScope);
-                    //IList<string> members = commandLine.ScriptScope.Engine.Operations.GetMemberNames(value);
                     Type type = TryGetType(name);
                     // Use Reflection for everything except in-built Python types and COM pbjects. 
                     if (type != null && type.Namespace != "IronPython.Runtime" && (type.Name != "__ComObject"))
@@ -154,10 +150,6 @@ namespace PythonConsoleControl
                 try
                 {
                     AutocompletionInProgress = true;
-                    // Another possibility:
-                    //commandLine.ScriptScope.Engine.Runtime.IO.SetOutput(new System.IO.MemoryStream(), Encoding.UTF8);
-                    //object value = commandLine.ScriptScope.Engine.CreateScriptSourceFromString(item, SourceCodeKind.Expression).Execute(commandLine.ScriptScope);
-                    //description = commandLine.ScriptScope.Engine.Operations.GetDocumentation(value);
                     string docCommand = "";
                     if (isInstance) docCommand = "type(" + stub + ")" + "." + item + ".__doc__";
                     else docCommand = stub + "." + item + ".__doc__";

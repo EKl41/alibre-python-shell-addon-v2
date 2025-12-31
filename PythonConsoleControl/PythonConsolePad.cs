@@ -21,8 +21,12 @@ namespace PythonConsoleControl
             pythonTextEditor = new PythonTextEditor(textEditor);
             host = new PythonConsoleHost(pythonTextEditor);
             host.Run();
+
             textEditor.FontFamily = new FontFamily("Consolas");
             textEditor.FontSize = 12;
+
+            textEditor.Background = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+            textEditor.Foreground = new SolidColorBrush(Color.FromRgb(220, 220, 220));
         }
 
         public TextEditor Control
@@ -38,6 +42,11 @@ namespace PythonConsoleControl
         public PythonConsole Console
         {
             get { return host.Console; }
+        }
+
+        public PythonTextEditor TextEditor
+        {
+            get { return pythonTextEditor; }
         }
 
         public void Dispose()

@@ -1,0 +1,9 @@
+﻿<AlibreDesignAddOn specificationVersion="2" friendlyName="Alibre Python Shell Addon V2">
+<Author name="" link=""/>
+   <Copyright>Copyright (c) 2024</Copyright>
+   <DLL type="Managed" loadedWhen="Startup" location="AlibrePythonShellV2.dll"/>
+   <Menu text="Alibre Python Shell Addon V2"/>
+   <Description>Alibre Python Shell Addon V2</Description> 
+   <Workspace type="Always"/>
+   <Property name="Identifier" value="AlibrePythonShellAddonV2"/>
+</AlibreDesignAddOn>

@@ -107,7 +107,6 @@ namespace PythonConsoleControl
 
             string text = textArea.Selection.GetText(textArea.Document);
             text = TextUtilities.NormalizeNewLines(text, Environment.NewLine);
-            //textArea.OnTextCopied(new TextEventArgs(text));
         }
 
         internal static void CopyWholeLine(TextArea textArea, DocumentLine line)
@@ -137,7 +136,6 @@ namespace PythonConsoleControl
                 // The MS controls just ignore it, so we'll do the same.
                 return;
             }
-            //textArea.OnTextCopied(new TextEventArgs(text));
         }
 
         internal static ExecutedRoutedEventHandler OnDelete(RoutedUICommand selectingCommand)
@@ -160,8 +158,7 @@ namespace PythonConsoleControl
                             bool hasSomethingDeletable = false;
                             foreach (ISegment s in textArea.Selection.Segments)
                             {
-                                method = textAreaType.GetMethod("GetDeletableSegments", BindingFlags.Instance | BindingFlags.NonPublic); 
-                                //textArea.GetDeletableSegments(s).Length > 0)
+                                method = textAreaType.GetMethod("GetDeletableSegments", BindingFlags.Instance | BindingFlags.NonPublic);
                                 if ((int)method.Invoke(textArea, new Object[]{s}) > 0) 
                                 {
                                     hasSomethingDeletable = true;
@@ -178,7 +175,6 @@ namespace PythonConsoleControl
                         }
                         method = textAreaType.GetMethod("RemoveSelectedText", BindingFlags.Instance | BindingFlags.NonPublic);
                         method.Invoke(textArea, new Object[]{});
-                        //textArea.RemoveSelectedText();
                     }
                     textArea.Caret.BringCaretToView();
                     args.Handled = true;
