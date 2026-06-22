@@ -79,6 +79,7 @@ namespace PythonConsoleControl
         Dispatcher dispatcher;
 
         string scriptText = String.Empty;
+        readonly object scriptTextLock = new object();
         bool consoleInitialized = false;
         string prompt;
       
@@ -289,7 +290,7 @@ namespace PythonConsoleControl
 
                 if (commands.Length > 1)
                 {
-                    lock (this.scriptText)
+                    lock (scriptTextLock)
                     {
                         this.scriptText = scriptText;
                     }
@@ -324,7 +325,7 @@ namespace PythonConsoleControl
         public void RunStatements(string statements)
         {
             MoveToHomePosition();
-            lock (this.scriptText)
+            lock (scriptTextLock)
             {
                 this.scriptText = statements;
             }
@@ -336,7 +337,7 @@ namespace PythonConsoleControl
         /// </summary>
         void ExecuteStatements()
         {
-            lock (scriptText)
+            lock (scriptTextLock)
             {
                 textEditor.Write("\r\n");
                 ScriptSource scriptSource = commandLine.ScriptScope.Engine.CreateScriptSourceFromString(scriptText, SourceCodeKind.Statements);

@@ -237,8 +237,6 @@ namespace AlibrePythonShell
 
         void MainWindow_Initialized(object sender, EventArgs e)
         {
-            textEditor.KeyDown += new KeyEventHandler(textEditor_PreviewKeyDown);
-            console.Pad.Host.ConsoleCreated += new PythonConsoleControl.ConsoleCreatedEventHandler(Host_ConsoleCreated);
         }
 
         void openFileClick(object sender, RoutedEventArgs e)

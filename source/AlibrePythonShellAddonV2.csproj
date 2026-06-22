@@ -40,11 +40,11 @@
 
   <ItemGroup>
     <Reference Include="AlibreAddOn">
-      <HintPath>C:\Program Files\Alibre Design 28.1.1.28227\Program\AlibreAddOn.dll</HintPath>
+      <HintPath>C:\Program Files\Alibre Design 29.0.0.29060\Program\AlibreAddOn.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="AlibreX">
-      <HintPath>C:\Program Files\Alibre Design 28.1.1.28227\Program\AlibreX.dll</HintPath>
+      <HintPath>C:\Program Files\Alibre Design 29.0.0.29060\Program\AlibreX.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="ICSharpCode.AvalonEdit">
@@ -53,6 +53,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="AlibrePythonShellAddonV2.adc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="IronPythonConsole.py">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
